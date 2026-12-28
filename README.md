@@ -143,4 +143,4 @@ After reboot, optimizations, fingerprint fix, and Monet launch automatically.
 - **Passive cooling**: no fan, thermal throttling only via CPU/GPU/DDR trip points.
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=madkoding/proyector&type=Date)](https://star-history.com/#madkoding/proyector&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=madkoding/philco-h300p-hy300-projector&type=Date)](https://star-history.com/#madkoding/philco-h300p-hy300-projector&Date)
