@@ -63,8 +63,8 @@ sh /data/ttyunos/ttyunos.sh
 # Sin equipos Bluetooth vinculados (el control es infrarrojo). Para volver: svc bluetooth enable
 svc bluetooth disable
 
-settings put global window_animation_scale 0.5
-settings put global transition_animation_scale 0.5
-settings put global animator_duration_scale 0.5
+settings put global window_animation_scale 0
+settings put global transition_animation_scale 0
+settings put global animator_duration_scale 0
 
 echo "Listo. Reinicia y comprueba que arranca antes de cambiar el launcher."
