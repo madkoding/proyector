@@ -4,6 +4,33 @@ Persistent optimizations for the Philco H300P projector (Android 13, 1 GB RAM, u
 
 Firmware: [archive.org/details/proyector-firmware-hy-300-h-300-p](https://archive.org/details/proyector-firmware-hy-300-h-300-p)
 
+## Security warning: the stock firmware has a backdoor
+
+On every boot the factory scripts in `/data/ttyunos/` download remote code and run it as root. They report the MAC address and serial number to `123.207.77.74`, fetch APKs from `apk.v8ying.com` and replace system apps. This applies to the firmware image linked above. Run `setup-lite.sh` as soon as the projector has network, and do not sign in to important accounts on this device. Some factory system apps (such as `tcorrection`, which also sends data out) remain enabled, so blocking the known servers does not make the firmware trustworthy.
+
+## Recommended setup: `setup-lite.sh`
+
+Removes the downloaders, disables bloatware and suspicious system apps, turns Bluetooth off and blocks the known servers on every boot. It does no CPU, VM, ZRAM or thermal tuning: a `performance` governor test showed no improvement in app launch times. Prefer it over `setup-proyector.sh` below, which is kept for reference.
+
+```bash
+sh launcher/build.sh                      # optional: minimal launcher
+adb connect <PROJECTOR_IP>
+adb install -r launcher/build/launcher.apk
+adb push setup-lite.sh /data/local/tmp/
+adb shell su 0 sh /data/local/tmp/setup-lite.sh
+adb reboot
+```
+
+With the launcher installed, the script makes it the home screen and disables the factory one. `launcher/` is a single activity with no permissions: HDMI, Settings and the installed apps.
+
+## Flashing from Linux
+
+In download mode (hold reset while powering on, USB A-A cable) the projector shows up as `1b8e:c004 Amlogic DNL`. Flash it with `adnl_burn_pkg` from [khadas/utils](https://github.com/khadas/utils) (`aml-flash-tool/tools/adnl/`). This erases the whole device:
+
+```bash
+adnl_burn_pkg -p firmware.img -r 1
+```
+
 ## Stock vs current settings
 
 | Parameter | Stock | Current | What changed |
